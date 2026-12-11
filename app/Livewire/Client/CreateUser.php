@@ -171,7 +171,7 @@ class CreateUser extends Component
 
             $magicLink->update([
                 'used_at' => now(),
-                'email' => $this->email,
+                'email' => strtolower($this->email),
                 'password' => $this->password_dob,
             ]);
 
@@ -179,7 +179,7 @@ class CreateUser extends Component
                 'client_id' => $magicLink->client_id,
                 'name' => $client->name,
                 'no_whatsapp' => $magicLink->client->phone,
-                'email' => $this->email,
+                'email' => strtolower($this->email),
                 'password' => Hash::make($this->password_dob),
                 'pic' => $magicLink->client->pic,
                 'subject_id' => $magicLink->id,

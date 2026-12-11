@@ -34,7 +34,7 @@ class Login extends Component
     {
         $this->validate();
 
-        $user = UserRepository::findByNameOrEmail($this->nameOrEmail);
+        $user = UserRepository::findByNameOrEmail(strtolower($this->nameOrEmail));
         if (empty($user)) {
             Alert::fail($this, 'Login Gagal', 'Akun Belum Terdaftar');
             return;
