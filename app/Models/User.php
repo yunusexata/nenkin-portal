@@ -62,6 +62,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected array $lowercase = [
         'pic',
+        'email'
     ];
 
     const PIC_AINUL = 'ainul';

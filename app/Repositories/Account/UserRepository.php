@@ -55,8 +55,8 @@ class UserRepository extends MasterDataRepository
 
     public static function findByNameOrEmail($usernameOrEmail)
     {
-        return User::where('name', '=', $usernameOrEmail)
-            ->orWhere('email', '=', $usernameOrEmail)
+        return User::whereRaw('LOWER(name) = ?', [$usernameOrEmail])
+            ->orWhereRaw('LOWER(email) = ?', [$usernameOrEmail])
             ->first();
     }
 
